@@ -2,8 +2,8 @@
 
 [![npm](https://img.shields.io/npm/v/vapi-plotweaver)](https://www.npmjs.com/package/vapi-plotweaver)
 [![Node](https://img.shields.io/node/v/vapi-plotweaver)](https://www.npmjs.com/package/vapi-plotweaver)
-[![CI](https://github.com/plotweaver-examples/vapi-plotweaver/actions/workflows/ci.yml/badge.svg)](https://github.com/plotweaver-examples/vapi-plotweaver/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/plotweaver-examples/vapi-plotweaver/blob/main/LICENSE)
+[![CI](https://github.com/PlotweaverAI/vapi-plotweaver/actions/workflows/ci.yml/badge.svg)](https://github.com/PlotweaverAI/vapi-plotweaver/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/PlotweaverAI/vapi-plotweaver/blob/main/LICENSE)
 
 [Plotweaver](https://www.plotweaver.app) speech-to-text and text-to-speech for [Vapi](https://vapi.ai) assistants.
 
@@ -15,7 +15,7 @@ Vapi doesn't offer Plotweaver as a built-in provider, but it lets an assistant u
 
 ## How it fits
 
-![How the bridge fits into a Vapi call: Vapi streams the call audio to the bridge's /transcriber WebSocket, which sends each channel to Plotweaver's real-time transcription and returns labelled transcripts; Vapi posts each reply to the bridge's /voice endpoint, which streams Plotweaver's speech back at the sample rate Vapi asked for.](https://raw.githubusercontent.com/plotweaver-examples/vapi-plotweaver/main/docs/architecture.png)
+![How the bridge fits into a Vapi call: Vapi streams the call audio to the bridge's /transcriber WebSocket, which sends each channel to Plotweaver's real-time transcription and returns labelled transcripts; Vapi posts each reply to the bridge's /voice endpoint, which streams Plotweaver's speech back at the sample rate Vapi asked for.](https://raw.githubusercontent.com/PlotweaverAI/vapi-plotweaver/main/docs/architecture.png)
 
 - **`/transcriber`** receives the call as Vapi sends it: stereo audio with the caller on one channel and the assistant on the other. Each channel goes to its own Plotweaver real-time stream, in 40 ms frames, and each sentence Plotweaver finishes goes back to Vapi as a `final` transcript labelled with its channel. Vapi answers the caller's sentences, and records the assistant's as what the assistant actually said, which is how it builds the conversation history. Vapi's own voice detection lets the caller interrupt the assistant.
 - **`/voice`** receives each reply Vapi wants spoken and returns raw audio at the sample rate Vapi asked for. In the five Nigerian languages the audio streams as Plotweaver generates it, with the first audio in about a tenth of a second on STORM Gust. Other languages come back from Plotweaver as one file per reply. Either way, the bridge resamples Plotweaver's audio to Vapi's rate, from 8 kHz phone audio up to 44.1 kHz.
@@ -33,7 +33,7 @@ export VAPI_SECRET=your-generated-secret
 npx vapi-plotweaver
 ```
 
-The bridge listens on port 8080. Vapi has to reach it over the internet, so deploy it to any host that runs Node.js or Docker (a [`Dockerfile`](https://github.com/plotweaver-examples/vapi-plotweaver/blob/main/Dockerfile) is included), or, to try it from your own machine, open a tunnel with `cloudflared tunnel --url http://localhost:8080` and use the `https://` address it prints.
+The bridge listens on port 8080. Vapi has to reach it over the internet, so deploy it to any host that runs Node.js or Docker (a [`Dockerfile`](https://github.com/PlotweaverAI/vapi-plotweaver/blob/main/Dockerfile) is included), or, to try it from your own machine, open a tunnel with `cloudflared tunnel --url http://localhost:8080` and use the `https://` address it prints.
 
 | Variable                  | Default  | What it does                                                         |
 | ------------------------- | -------- | -------------------------------------------------------------------- |
@@ -72,7 +72,7 @@ Each assistant picks its language and voice in these URLs, so one bridge serves 
 
 Tell the assistant's model to write Yoruba with full tone marks and dotted letters, Igbo with its dotted letters and Hausa with its hooked letters (ɓ, ɗ, ƙ). The voice reads exactly what it is given.
 
-[`examples/create-assistant.ts`](https://github.com/plotweaver-examples/vapi-plotweaver/blob/main/examples/create-assistant.ts) does all of this for you: it creates the credential and a Hausa pharmacy assistant through the Vapi API. [`examples/smoke-test.ts`](https://github.com/plotweaver-examples/vapi-plotweaver/blob/main/examples/smoke-test.ts) checks your Plotweaver key without a Vapi account: it plays Vapi's part against a local bridge, asking `/voice` for a Hausa sentence and sending it back to `/transcriber` as the caller's side of a stereo call.
+[`examples/create-assistant.ts`](https://github.com/PlotweaverAI/vapi-plotweaver/blob/main/examples/create-assistant.ts) does all of this for you: it creates the credential and a Hausa pharmacy assistant through the Vapi API. [`examples/smoke-test.ts`](https://github.com/PlotweaverAI/vapi-plotweaver/blob/main/examples/smoke-test.ts) checks your Plotweaver key without a Vapi account: it plays Vapi's part against a local bridge, asking `/voice` for a Hausa sentence and sending it back to `/transcriber` as the caller's side of a stereo call.
 
 ## Options per assistant
 
@@ -143,7 +143,7 @@ npm run typecheck
 npm run build
 ```
 
-The tests run against a local fake of the Plotweaver API and a fake Vapi caller, so they need no keys. CI runs the same checks on Node.js 22 and 24. Changes are listed in [CHANGELOG.md](https://github.com/plotweaver-examples/vapi-plotweaver/blob/main/CHANGELOG.md).
+The tests run against a local fake of the Plotweaver API and a fake Vapi caller, so they need no keys. CI runs the same checks on Node.js 22 and 24. Changes are listed in [CHANGELOG.md](https://github.com/PlotweaverAI/vapi-plotweaver/blob/main/CHANGELOG.md).
 
 ## License
 

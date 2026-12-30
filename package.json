@@ -34,10 +34,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/plotweaver-examples/vapi-plotweaver.git"
+    "url": "git+https://github.com/PlotweaverAI/vapi-plotweaver.git"
   },
-  "homepage": "https://github.com/plotweaver-examples/vapi-plotweaver#readme",
-  "bugs": "https://github.com/plotweaver-examples/vapi-plotweaver/issues",
+  "homepage": "https://github.com/PlotweaverAI/vapi-plotweaver#readme",
+  "bugs": "https://github.com/PlotweaverAI/vapi-plotweaver/issues",
   "keywords": [
     "vapi",
     "voice-ai",
