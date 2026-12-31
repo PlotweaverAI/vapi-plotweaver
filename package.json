@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Plotweaver speech-to-text and text-to-speech for Vapi assistants, through Vapi's custom transcriber and custom voice, for Yoruba, Hausa, Igbo, Nigerian Pidgin, Nigerian English and more African languages",
   "license": "Apache-2.0",
-  "author": "Shola Jegede",
+  "author": "PlotWeaver",
   "type": "module",
   "engines": {
     "node": ">=22"
